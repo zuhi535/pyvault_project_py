@@ -15,8 +15,6 @@ Lokális, Pythonos "vault" (mini jelszókezelő), amely *mindent* titkosítva t�
 - Minden rekord külön-külön AEAD-del titkosítva
 - AAD köti a rekordot a vault-hoz és az ID-hoz (record-swap elleni védelem)
 
-> Megjegyzés: ez egy erős, portfólió/projekt jellegű vault. "Production" szinten tipikusan KDBX/KeePass jellegű, auditált ökoszisztémát szokás választani.
-
 ## Telepítés
 
 ```bash
