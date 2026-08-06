@@ -1,0 +1,4 @@
+[console_scripts]
+pyvault = pyvault.cli:main
+secretscan = secretscanner.cli:main
+securenotes = securenotes.cli:main

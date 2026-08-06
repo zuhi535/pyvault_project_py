@@ -1,19 +1,11 @@
-# pyvault
+# security-portal
 
-Lokális, Pythonos "vault" (mini jelszókezelő), amely *mindent* titkosítva tárol:
-- site / szolgáltatás (pl. gmail.com)
-- felhasználónév
-- jelszó
-- URL
-- jegyzetek
-- tagek
-- created_at / updated_at
+Egyetlen Streamlit webapp (localhost), amiben külön füleken elérhető:
 
-**Kriptó:**
-- Kulcsszármaztatás: **Argon2id**
-- Titkosítás + integritás: **AES-256-GCM (AEAD)**
-- Minden rekord külön-külön AEAD-del titkosítva
-- AAD köti a rekordot a vault-hoz és az ID-hoz (record-swap elleni védelem)
+- 🔐 **PyVault** (jelszó vault)
+- 🗒️ **Secure Notes** (titkosított tudásbázis + csatolmányok)
+- 🕵️ **Secrets Scanner**
+- 📄 **PDF Toolkit** (merge/split/reorder/search + export)
 
 ## Telepítés
 
@@ -25,29 +17,49 @@ pip install -U pip
 pip install -e .
 ```
 
-## Alap használat
+## Indítás (1x)
 
 ```bash
-pyvault init vault.json
-pyvault add vault.json --site "gmail.com" --username "user@gmail.com" --generate --length 24 --tags "mail,personal"
-pyvault list vault.json
-pyvault get vault.json --query gmail --copy
-pyvault update vault.json --entry-id <ID> --generate --length 28
-pyvault delete vault.json --entry-id <ID>
-pyvault rekey vault.json
+streamlit run portal_app.py
 ```
 
-## Biztonsági tippek
+Alapból: http://localhost:8501
 
-- Használj hosszú passphrase-t mesterjelszónak.
-- Tartsd titkosított lemezen a vault fájlt (BitLocker/FileVault/LUKS).
-- Backuplj, de titkosított helyre.
-- Ne exportálj plaintextet, hacsak tényleg muszáj.
+## Windows PowerShell: ha az Activate.ps1 tiltva van
 
+PowerShell alapból letilthatja a venv aktiválást. Két egyszerű megoldás:
 
-## Vizuális felület (Streamlit)
-
-```bash
-pip install streamlit
-streamlit run streamlit_app.py
+**A) Csak erre az ablakra engedélyezed (ajánlott):**
+```powershell
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+.\.venv\Scripts\Activate.ps1
 ```
+
+**B) Aktiválás nélkül is lehet futtatni (mindig működik):**
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -U pip
+.\.venv\Scripts\python.exe -m pip install -e .
+.\.venv\Scripts\python.exe -m streamlit run portal_app.py
+```
+
+Ha korábban telepítetted a `sec-suite` csomagot globálisan, javasolt venv-ben futtatni, így nem lesz ütközés.
+
+
+## Fontos: venv-es pip-et használd
+Ha a `.venv\Scripts\activate` tiltva van, **NE** a globális `pip`-et futtasd, mert összeakad a korábbi `sec-suite` telepítéssel.
+Használd így:
+```powershell
+.\.venv\Scripts\python.exe -m pip install -U pip
+.\.venv\Scripts\python.exe -m pip install -e .
+.\.venv\Scripts\python.exe -m streamlit run portal_app.py
+```
+Vagy egyszerűen: `run_portal.bat`
+
+
+## UI
+A `portal_app.py` tartalmaz egy modernizált (CSS) megjelenést és egy **Dashboard** fület gyors áttekintéshez.
+
+
+## Portable futtatás (Python nélkül)
+Nézd: `PORTABLE_WINDOWS.md`

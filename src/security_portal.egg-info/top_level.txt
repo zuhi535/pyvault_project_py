@@ -1,0 +1,4 @@
+pyvault
+seccommon
+secretscanner
+securenotes

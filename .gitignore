@@ -1,8 +1,39 @@
-.venv/
+# Virtual environment
+.buildenv/
+venv/
+env/
+
+# Python
 __pycache__/
-*.pyc
-.pytest_cache/
-dist/
+*.py[cod]
+*$py.class
+
+# Build
 build/
-*.egg-info/
-vault.json
+dist/
+*.spec
+
+# IDE
+.vscode/
+.idea/
+
+# Logs
+*.log
+
+# Databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Environment
+.env
+.env.*
+.streamlit/secrets.toml
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Temporary
+*.tmp
+*.bak
